@@ -35,7 +35,7 @@ def get_details (self):
     #base method returning string , overridden by child classes 
     return f"ID :{self._item_id}|Name:{self._item_name} | Status:{self._status} | Borrower:{self._borrower}"
 
-class laptop(LabEquipment)
+class Laptop(LabEquipment):
  def __init__(self,item_id,item_name,os_type,status ="available",borrower = "none"):
    # pass shared attributes to parent via super()
    super().__init__(item_id, item_name,status,borrower)
@@ -48,6 +48,50 @@ class laptop(LabEquipment)
    # polymorphism override parent_str_method to to os type
   base_info = super().__str__()
   return f"[LAPTOP] {base_info:} | Os:{self._os_type}"
+
+ class ArduinoKit(LabEquipment):
+  def __init__(self,item_id,item_name,component_count,status="available",borrower="none"):
+#initialise parent attribute first
+   super() .__init__(item_id,item_name,status,borrower)
+   self.set_component_count(component_count)
+
+   def set_component_count(self,count):
+     #encapsulation check to make sure component is a positive integer
+      try:
+         val = int(count)
+         if val > 0:
+          self._component_count = val
+          return True
+         else:
+          print("Error:component count must be greater than 0")
+          self._component_count = 1
+          return False
+      except ValueError :
+          print("Error:component count must be a valid integer")
+          self._component_count = 1
+          return self._component_count
+
+ def get_component_count(self):
+     return self._component_count
+
+ def __str__(self):
+    #polymorphism: override parent _str_method to add componenet count
+   base_info = super().__str__()
+   return f"[Arduinokit]{base_info} | components: {self._component_count}"
+
+# quick test block recommend by allen 
+if __name__ =="__main__":
+   print("print testing models.py classes...\n")
+   #instantiate a laptop object
+   test_Laptop = Laptop("L010","Dell Xps","Windows 11")
+   #instantiate an Arduinokit object
+   test_ArduinoKit = ArduinoKit("A201","Starter sensor pack",15)
+   # printing both objects 
+   print (test_Laptop)
+   print (test_ArduinoKit)
+
+
+
 
 
    
