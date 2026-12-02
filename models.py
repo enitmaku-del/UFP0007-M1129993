@@ -37,5 +37,18 @@ def get_details (self):
 
 class laptop(LabEquipment)
  def __init__(self,item_id,item_name,os_type,status ="available",borrower = "none"):
+   # pass shared attributes to parent via super()
+   super().__init__(item_id, item_name,status,borrower)
+   self._os_type =os_type
+
+   def get_os_type(self):
+     return self.os_type
+
+ def __str__(self):
+   # polymorphism override parent_str_method to to os type
+  base_info = super().__str__()
+  return f"[LAPTOP] {base_info:} | Os:{self._os_type}"
+
+
    
    
